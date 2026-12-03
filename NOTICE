@@ -1,0 +1,9 @@
+CanvasDrift
+
+This distribution includes modified portions of the FLUX.2 inference
+implementation from Black Forest Labs, released under the Apache License 2.0.
+Upstream: https://github.com/black-forest-labs/flux2
+The CanvasDrift distribution adds progressive multi-resolution sampling,
+local attention, feature-based verification and coarse-to-fine coordination.
+Files in src/flux2 are from or based on the upstream FLUX.2 implementation.
+Weights are distributed by their respective model publishers.

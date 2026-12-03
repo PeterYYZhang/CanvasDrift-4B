@@ -1,0 +1,208 @@
+# FLUX.2-klein-4B native-clock 1244 recipe used for the system comparisons.
+version: canvasdrift_v4
+model_name: flux.2-klein-4b
+finest_candidate_prompt: full
+base: base_4b.yaml
+base_overrides:
+  features:
+    chunk: 4
+  signal_lift: packed_bilinear
+  noise_lift: packed
+output_size: 4096
+lr_steps: 1
+hr_steps: 2
+progressive:
+  enabled: true
+  mid_size: 2048
+  mid_steps: 1
+  mid_window_layout: fixed_grid
+  stage_sizes: null
+  hr_global_budget_ratio: null
+  hr_global_budget_ratios:
+  - 0.0
+  - 0.0
+  hr_global_reference: current_full
+  final_candidate_prompt: full
+  hr_candidate_prompt: full
+  mid_handoff_t: null
+reference:
+  enabled: false
+  lr_full_steps: 4
+scale_ops:
+  mode: smooth
+  sigma_factor: 0.5
+  truncate: 3.0
+anchor:
+  enabled: false
+  source: previous_tweedie
+  beta:
+  - 4.0
+  - 1.5
+  - 0.5
+  op: smooth
+local:
+  enabled: false
+  coarse_candidate_source: noisy_view
+  patch: 3
+  offset_radius: 1
+  rho: 1.0
+  temps:
+  - 0.3
+  temp_reduce: mean
+  feature_temp: null
+  feature_weight: 1.0
+  window_prior: hann
+  repulsion: true
+  limit: none
+  chunk_rows: 0
+  texture_temp: 0.0001
+  structure_gate:
+    enabled: false
+    min_cosine: 0.985
+    centered_min_cosine: null
+    detail_pool: 2
+    detail_min_cosine: 0.99
+    detail_start_step: 0
+    update_taper_tokens: 2
+candidate_global_kv:
+  enabled: false
+  phase:
+  - 0
+  - 0
+scales:
+  alpha_fine:
+  - 0.3
+  - 0.65
+  - 1.0
+  alpha_coarse:
+  - 1.0
+  - 1.0
+optim:
+  clean_init: previous
+  inner_iters: 4
+  refresh_every: 1
+  eta: 0.7
+logging:
+  out_dir: outputs/canvasdrift
+  json_every_iter: false
+numerics:
+  eps: 1.0e-08
+  norm_eps: 1.0e-06
+  grad_floor: 1.0e-12
+runtime:
+  memory_limit_gib: 40
+  decode_backbone_offload: true
+  reuse_decode_buffer: true
+clear:
+  radii:
+  - 48
+  token_order: tile
+  tile_size:
+  - 8
+  - 16
+  proposal_batch_size: 1
+  backend: flex
+  block_size: 128
+  max_dense_tokens: 4096
+  mask_cache_size: 8
+  reuse_features: true
+  drift_backend: batched
+  drift_chunk_rows: 16
+  tweedie_backend: eager
+  reference_source: previous_clean
+  save_stages: false
+  decode_chunk_rows: 128
+  initial_size: null
+  ntk_factor: 1.0
+  reference_guard:
+    enabled: false
+    mode: blend
+    support_radius_tokens: 8
+    support_seed_threshold: 0.5
+    support_feather_tokens: 1.0
+    prefilter_sigma: 2.0
+    context_sigma: 8.0
+    structure_low: 0.22
+    structure_high: 0.3
+  ntk_by_size:
+    1024: 1.0
+    2048: 1.0
+    4096: 2.0
+  ntk_mode: imax
+proposal_input:
+  snr_gain:
+  - 1.0
+  - 1.0
+  - 1.0
+  clean_init: noisy
+  seed_radius: 48
+  max_radius: 48
+  gate_reference: proposal
+  lift_space: latent
+  rgb_interpolation: bilinear
+  rgb_conv_threshold_elements: 268435456
+native_candidate:
+  enabled: false
+  source_steps: 1
+  kernel_space: next_state
+  mixing: joint
+  native_mass: 0.25
+  refine_gain: null
+multiscale_prediction:
+  enabled: true
+  direct_start: false
+  save_predictions: false
+  kernel_space: next_state
+  drift_space: physical
+  coarse_weights:
+  - - 0.05
+  - - 0.05
+    - 0.05
+  - - 0.05
+    - 0.05
+  update_mode: cross_scale
+  state_source: persistent
+  scale_clock: shared
+  persistent_seed: lr_prefix
+  persistent_levels_by_step: null
+  bottom_up: true
+  bottom_up_strength: 0.5
+coarse_rejection:
+  enabled: true
+  cell_pool: 2
+  min_cosine: 0.9
+  centered_min_cosine: 0.2
+  feather_tokens: 4
+  min_cosine_by_step:
+  - 0.97
+  - 0.95
+  - 0.9
+  centered_min_cosine_by_step:
+  - 0.4
+  - 0.25
+  - 0.2
+  fallback_source: nearest_admitted
+  fallback_interpolation: packed_bilinear
+  enabled_by_step:
+  - true
+  - true
+  - true
+global:
+  enabled: false
+  input_resolution: full
+  cell_pool: 2
+  temps:
+  - 0.02
+  - 0.05
+  - 0.2
+  temp_reduce: sum
+  rho: 2.0
+  radius: 4.0
+  budget_ratio: 0.0
+  chunk_rows: 256
+  mu:
+    enabled: false
+    kappa: 0.3
+    quantile: 0.9
+    abs_floor: 0.3
+    smooth_sigma_cells: 1.0

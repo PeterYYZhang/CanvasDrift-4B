@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canvasdrift"
+version = "1.0.0"
+description = "Self-verified ultra-high-resolution generation with FLUX.2-klein-4B"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "torch==2.9.0",
+  "torchvision==0.24.0",
+  "transformers==4.57.1",
+  "accelerate==1.10.1",
+  "safetensors>=0.6.2,<0.7",
+  "huggingface-hub>=0.35.3,<1",
+  "einops>=0.8,<1",
+  "PyYAML>=6,<7",
+  "Pillow>=10,<13",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+canvasdrift = "canvasdrift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+canvasdrift = ["configs/*.yaml"]

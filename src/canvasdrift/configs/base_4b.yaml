@@ -1,0 +1,65 @@
+seed: 0
+base_res: 1024
+zoom: 4
+cell: 128
+signal_lift: packed_bilinear
+noise_lift: packed
+candidate_context_size: null
+candidate_prompt: full
+lr_steps: 0
+lr_restart_step: null
+hr_steps: 4
+batch_size: 4
+dtype: bf16
+decode_dtype: bf16
+inner_iters: 4
+refresh_every: 1
+proximal_step: 1.0
+w_fine_start: 0.3
+anchor_beta:
+- 4
+- 2
+- 1
+- 0.5
+features:
+  block: 4
+  t: 0.2
+  chunk: 4
+  checkpoint: true
+  grid: 8
+fusion:
+  mode: coherent
+  coherence_weight: 1.0
+  coherence_iters: 4
+  seam_width: 1
+  agreement_threshold: 0.15
+  scale_consistency: 0.5
+  scale_consistency_start: 1.0
+  anchor_projection: true
+  tau_sel: 0.1
+  win_eps: 0.1
+  win_strength: 1.0
+pdrift:
+  enabled: true
+  solver: exact
+  adam_lr: 0.01
+  adam_betas:
+  - 0.9
+  - 0.99
+  adam_eps: 1.0e-08
+  adam_warmstart: true
+fdrift:
+  enabled: true
+  taus:
+  - 0.02
+  - 0.05
+  - 0.2
+  rhos:
+  - 1.0
+  spatial_radius: 1.5
+  rho_F: 0.2
+  cdist_chunk: 1024
+  apply_every: 1
+output:
+  dir: outputs/canvasdrift_shared
+  preview_res: 2048
