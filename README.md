@@ -1,6 +1,8 @@
 # CanvasDrift
 
-**Self-Verified Ultra-High-Resolution Scaling for Few-Step Diffusion Models**
+**Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification**
+
+[Project page](https://peteryyzhang.github.io/CanvasDrift-4B/) · [4B configuration](src/canvasdrift/configs/flux2_4b_4k.yaml)
 
 This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B backbone. It starts at 1K, grows to 2K, then runs two intervals at 4K. Local attention proposes detail at each resolution. The model's own features check fine proposals against coarser proposals using raw and centered similarity. Accepted proposals supply cross-scale corrections to the shared latent canvas.
 
