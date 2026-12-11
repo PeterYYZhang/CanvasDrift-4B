@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.723
+CanvasDrift brings 4K generation to frozen few-step diffusion
+models.
+
+00:00:04.903 --> 00:00:08.398
+It preserves the layout and the fine details without
+retraining the model.
+
+00:00:09.140 --> 00:00:12.635
+A small attention window can draw sharp details at 4K.
+
+00:00:12.815 --> 00:00:16.913
+But it sees only part of the scene, so it can invent an extra
+person.
+
+00:00:17.093 --> 00:00:19.856
+A few-step model has little time to fix that error.
+
+00:00:20.036 --> 00:00:22.776
+Here is what happens when we remove verification.
+
+00:00:23.540 --> 00:00:28.091
+CanvasDrift starts each multiscale step with a coarse proposal
+of the whole scene.
+
+00:00:28.271 --> 00:00:32.915
+Finer grids use local image attention and the same text prompt
+to add detail.
+
+00:00:33.095 --> 00:00:36.439
+Each accepted coarse proposal guides the next finer
+prediction.
+
+00:00:37.180 --> 00:00:41.650
+The generator uses its own intermediate features to compare
+each fine region with its parent.
+
+00:00:41.830 --> 00:00:44.314
+Raw similarity checks overall agreement.
+
+00:00:44.494 --> 00:00:49.266
+Subtracting the shared reference mean exposes local structure
+that the background can hide.
+
+00:00:49.446 --> 00:00:55.181
+We keep fine regions that pass both checks and replace
+rejected regions using the accepted parent.
+
+00:00:55.940 --> 00:00:59.864
+Next, each scale proposes a move for the shared noisy canvas.
+
+00:01:00.044 --> 00:01:04.883
+We start with the fine update. Coarse scales correct only the
+disagreement that remains.
+
+00:01:05.063 --> 00:01:08.511
+Where the updates already agree, the coarse correction is
+zero.
+
+00:01:09.260 --> 00:01:14.740
+The released recipe starts at 1K, grows to 2K, then runs two
+intervals at 4K.
+
+00:01:14.920 --> 00:01:19.413
+Across four intervals it makes one native prediction and eight
+multiscale proposals.
+
+00:01:19.593 --> 00:01:22.333
+The final latent canvas is decoded just once.
+
+00:01:23.100 --> 00:01:26.629
+Here, both methods use the same FLUX 2Klein four B model.
+
+00:01:26.809 --> 00:01:31.488
+Compared with bicubic enlargement, look at the eye and
+individual strands of feathers.
+
+00:01:31.668 --> 00:01:35.825
+CanvasDrift adds local detail while following the structure of
+the scene.
+
+00:01:36.580 --> 00:01:42.246
+Explore the 4K images, compare matched crops, or run the
+released model on the project page.

@@ -75,6 +75,7 @@ h3 { font-size: 1.21rem; }
 .gallery a:hover img { transform: scale(1.035); }
 .video-section { padding-top: 0; }
 .video-demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #171d34; }
+.video-related { margin-top: .8rem; font-size: .94rem; }
 .comparison-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1rem; }
 .switch { display: inline-flex; padding: .23rem; background: #edf0f7; border-radius: 8px; gap: .2rem; }
 .switch button { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: .93rem; padding: .38rem .9rem; border-radius: 6px; }

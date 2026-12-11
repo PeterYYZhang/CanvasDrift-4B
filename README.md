@@ -2,7 +2,7 @@
 
 **Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification**
 
-[Project page](https://peteryyzhang.github.io/CanvasDrift-4B/) · [4K video demo](https://peteryyzhang.github.io/CanvasDrift-4B/#video) · [4B configuration](src/canvasdrift/configs/flux2_4b_4k.yaml)
+[Project page](https://peteryyzhang.github.io/CanvasDrift-4B/) · [Paper explainer](https://peteryyzhang.github.io/CanvasDrift-4B/#video) · [4B configuration](src/canvasdrift/configs/flux2_4b_4k.yaml)
 
 This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B backbone. It starts at 1K, grows to 2K, then runs two intervals at 4K. Local attention proposes detail at each resolution. The model's own features check fine proposals against coarser proposals using raw and centered similarity. Accepted proposals supply cross-scale corrections to the shared latent canvas.
 
@@ -29,11 +29,11 @@ This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B 
 
 [Browse the 4K gallery with prompts and seeds](https://peteryyzhang.github.io/CanvasDrift-4B/#results).
 
-### Video demo
+### Paper explainer
 
-[![Watch the 4K CanvasDrift video demo](docs/assets/video-demo-poster.webp)](https://peteryyzhang.github.io/CanvasDrift-4B/#video)
+[![Watch the CanvasDrift paper explainer](docs/assets/paper-explainer-poster.webp)](https://peteryyzhang.github.io/CanvasDrift-4B/#video)
 
-Three clips from the paper's video experiments with CanvasDrift on MiniMax-H3-Turbo, shown at 3840 × 2160 and 24 fps. [Watch the reel](https://peteryyzhang.github.io/CanvasDrift-4B/#video).
+See how CanvasDrift checks its own proposals, repairs structural conflicts, and coordinates the shared canvas. The walkthrough has English narration and English and Chinese subtitles. [Watch the explanation](https://peteryyzhang.github.io/CanvasDrift-4B/#video).
 
 ## Install
 
