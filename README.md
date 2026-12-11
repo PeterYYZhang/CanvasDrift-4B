@@ -2,7 +2,7 @@
 
 **Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification**
 
-[Project page](https://peteryyzhang.github.io/CanvasDrift-4B/) · [Paper explainer](https://peteryyzhang.github.io/CanvasDrift-4B/#video) · [4B configuration](src/canvasdrift/configs/flux2_4b_4k.yaml)
+[Project page](https://peteryyzhang.github.io/CanvasDrift-Page/) · [Paper explainer](https://peteryyzhang.github.io/CanvasDrift-Page/#video) · [4B configuration](src/canvasdrift/configs/flux2_4b_4k.yaml)
 
 This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B backbone. It starts at 1K, grows to 2K, then runs two intervals at 4K. Local attention proposes detail at each resolution. The model's own features check fine proposals against coarser proposals using raw and centered similarity. Accepted proposals supply cross-scale corrections to the shared latent canvas.
 
@@ -21,19 +21,19 @@ This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B 
 ## Demos
 
 <p align="center">
-  <a href="https://peteryyzhang.github.io/CanvasDrift-4B/#demo-peony"><img src="docs/assets/peony.webp" width="185" alt="Fresh peonies at a market stall"></a>
-  <a href="https://peteryyzhang.github.io/CanvasDrift-4B/#demo-alpine"><img src="docs/assets/alpine.webp" width="185" alt="Swiss alpine village"></a>
-  <a href="https://peteryyzhang.github.io/CanvasDrift-4B/#demo-spacecraft"><img src="docs/assets/spacecraft.webp" width="185" alt="Abandoned spacecraft in a forest"></a>
-  <a href="https://peteryyzhang.github.io/CanvasDrift-4B/#demo-neon"><img src="docs/assets/neon.webp" width="185" alt="Stylized neon portrait"></a>
+  <a href="https://peteryyzhang.github.io/CanvasDrift-Page/#demo-peony"><img src="docs/assets/peony.webp" width="185" alt="Fresh peonies at a market stall"></a>
+  <a href="https://peteryyzhang.github.io/CanvasDrift-Page/#demo-alpine"><img src="docs/assets/alpine.webp" width="185" alt="Swiss alpine village"></a>
+  <a href="https://peteryyzhang.github.io/CanvasDrift-Page/#demo-spacecraft"><img src="docs/assets/spacecraft.webp" width="185" alt="Abandoned spacecraft in a forest"></a>
+  <a href="https://peteryyzhang.github.io/CanvasDrift-Page/#demo-neon"><img src="docs/assets/neon.webp" width="185" alt="Stylized neon portrait"></a>
 </p>
 
-[Browse the 4K gallery with prompts and seeds](https://peteryyzhang.github.io/CanvasDrift-4B/#results).
+[Browse the 4K gallery with prompts and seeds](https://peteryyzhang.github.io/CanvasDrift-Page/#results).
 
 ### Paper explainer
 
-[![Watch the CanvasDrift paper explainer](docs/assets/paper-explainer-poster.webp)](https://peteryyzhang.github.io/CanvasDrift-4B/#video)
+[![Watch the CanvasDrift paper explainer](docs/assets/paper-explainer-poster.webp)](https://peteryyzhang.github.io/CanvasDrift-Page/#video)
 
-See how CanvasDrift checks its own proposals, repairs structural conflicts, and coordinates the shared canvas. The walkthrough has English narration and English and Chinese subtitles. [Watch the explanation](https://peteryyzhang.github.io/CanvasDrift-4B/#video).
+See how CanvasDrift checks its own proposals, repairs structural conflicts, and coordinates the shared canvas. The walkthrough has English narration and English and Chinese subtitles. [Watch the explanation](https://peteryyzhang.github.io/CanvasDrift-Page/#video).
 
 ## Install
 
