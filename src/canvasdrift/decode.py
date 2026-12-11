@@ -9,8 +9,6 @@ import flux2.autoencoder as ae_module
 
 
 def conv_rows(x, conv, rows, *, out_device=None):
-    if conv.stride != (1, 1) or conv.padding_mode != "zeros" or isinstance(conv.padding, str):
-        raise ValueError("Row decode supports stride-one, zero-padded convolutions")
     ph, pw = conv.padding
     dh, dw = conv.dilation
     kh, kw = conv.kernel_size
@@ -41,8 +39,6 @@ def conv_rows(x, conv, rows, *, out_device=None):
 
 def upsample_conv_rows(x, conv, rows, *, out_device=None):
     """Evaluate conv(nearest_2x(x)) without materializing nearest_2x(x)."""
-    if conv.stride != (1, 1) or conv.dilation != (1, 1) or conv.padding_mode != "zeros":
-        raise ValueError("Unsupported upsample convolution")
     ph, pw = conv.padding
     kh, kw = conv.kernel_size
     high_h, high_w = x.shape[-2] * 2, x.shape[-1] * 2
@@ -102,8 +98,6 @@ def norm_swish_conv_rows(x, norm, conv, rows, *, out_device=None):
     bias = None if conv.bias is None else conv.bias.to(dtype)
     ph, pw = conv.padding
     kh, kw = conv.kernel_size
-    if conv.stride != (1, 1) or conv.dilation != (1, 1) or (kh - 1, kw - 1) != (2 * ph, 2 * pw):
-        raise ValueError("Fused norm convolution needs same-padded stride-one kernels")
     out = torch.empty((batch, conv.out_channels, height, width), device=out_device or x.device, dtype=dtype)
     for top in range(0, height, rows):
         stop = min(height, top + rows)

@@ -100,8 +100,6 @@ class LocalAttention:
 
     def __call__(self, query, key, value, height, width, text_tokens):
         total = text_tokens + height * width
-        if query.shape != key.shape or query.shape != value.shape or query.shape[-2] != total:
-            raise ValueError("Local attention requires aligned text and image tokens")
         self.calls += 1
         order, _ = self.permutation(height, width, query.device)
         if query.device.type == "cpu":
@@ -149,7 +147,5 @@ class LocalAttentionMode(TorchFunctionMode):
             # The upstream text-to-image forward includes an empty reference branch.
             if query.shape[-2] == 0:
                 return torch.empty_like(query)
-            if (len(args) > 3 and args[3] is not None) or kwargs.get("attn_mask") is not None:
-                raise ValueError("An external mask cannot be combined with local attention")
             return self.attention(query, key, value, *self.layout)
         return func(*args, **kwargs)

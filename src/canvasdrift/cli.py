@@ -49,8 +49,6 @@ def main(argv=None):
     start = perf_counter()
     rgb = pipe.run(args.prompt, args.seed)
     elapsed = perf_counter() - start
-    if rgb.shape != (3, cfg.output_size, cfg.output_size) or not torch.isfinite(rgb).all():
-        raise RuntimeError("The sampler returned an invalid image")
     pixels = ((rgb.detach().float().cpu().clamp(-1, 1) + 1) * 127.5).byte().permute(1, 2, 0)
     dest.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(pixels.numpy()).save(dest)

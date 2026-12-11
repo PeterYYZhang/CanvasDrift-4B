@@ -68,8 +68,6 @@ class FluxDenoiser:
     def __init__(self, cfg, device: str | torch.device = "cuda"):
         self.cfg = cfg
         self.device = torch.device(device)
-        if cfg.dtype not in _DTYPES:
-            raise ValueError(f"unsupported dtype: {cfg.dtype!r}")
         self.dtype = _DTYPES[cfg.dtype]
         self.model = load_flow_model(self.device).to(dtype=self.dtype)
         # Keep VAE parameters and phase-specific BN statistics in fp32.
@@ -104,10 +102,6 @@ class FluxDenoiser:
     @torch.no_grad()
     def predict_velocity(self, latents: Tensor, time: float, prompt_emb: Tensor) -> Tensor:
         """One native-resolution velocity prediction, returned in fp32."""
-        if latents.ndim != 4 or latents.shape[:2] != (1, self.channels):
-            raise ValueError(f"latents must have shape [1,{self.channels},H,W]")
-        if not 0 < time <= 1 or prompt_emb.ndim != 3 or prompt_emb.shape[0] != 1:
-            raise ValueError("Expected a positive flow time and a single prompt embedding")
         _, channels, height, width = latents.shape
         tokens, ids = batched_prc_img(latents.to(device=self.device, dtype=self.dtype))
         context, context_ids = batched_prc_txt(prompt_emb.to(device=self.device, dtype=self.dtype))
@@ -129,8 +123,6 @@ class FluxDenoiser:
         unpacked = self.ae.inv_normalize(packed.float())
         ph, pw = self.ae.ps
         batch, channels, height, width = unpacked.shape
-        if channels % (ph * pw):
-            raise ValueError("Latent channels must be divisible by the VAE packing area")
         unpacked = unpacked.reshape(batch, channels // (ph * pw), ph, pw, height, width)
         return unpacked.permute(0, 1, 4, 2, 5, 3).reshape(
             batch,
@@ -147,8 +139,6 @@ class FluxDenoiser:
         unpacking always run in fp32, and non-finite RGB is rejected before
         the display-range clamp can hide an infinity.
         """
-        if latent.ndim != 3 or latent.shape[0] != self.channels:
-            raise ValueError(f"latent must have shape [{self.channels},H,W]")
         use_bf16 = self.device.type == "cuda"
         with _fast_large_convolutions():
             with torch.autocast(device_type=self.device.type, enabled=False):

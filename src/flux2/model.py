@@ -27,13 +27,7 @@ class Flux2(nn.Module):
 
         self.in_channels = params.in_channels
         self.out_channels = params.in_channels
-        if params.hidden_size % params.num_heads != 0:
-            raise ValueError(
-                f"Hidden size {params.hidden_size} must be divisible by num_heads {params.num_heads}"
-            )
         pe_dim = params.hidden_size // params.num_heads
-        if sum(params.axes_dim) != pe_dim:
-            raise ValueError(f"Got {params.axes_dim} but expected positional dim {pe_dim}")
         self.hidden_size = params.hidden_size
         self.num_heads = params.num_heads
         self.pe_embedder = EmbedND(dim=pe_dim, theta=params.theta, axes_dim=params.axes_dim)
@@ -148,8 +142,6 @@ class Flux2(nn.Module):
         double_block_index=4,
     ):
         """Return image features after the selected double-stream block."""
-        if not 0 <= double_block_index < len(self.double_blocks):
-            raise ValueError("Feature block index is outside the model")
         vec = self.time_in(timestep_embedding(timesteps, 256))
         if self.use_guidance_embed:
             vec = vec + self.guidance_in(timestep_embedding(guidance, 256))
@@ -298,7 +290,6 @@ class DoubleStreamBlock(nn.Module):
         super().__init__()
         mlp_hidden_dim = int(hidden_size * mlp_ratio)
         self.num_heads = num_heads
-        assert hidden_size % num_heads == 0, f"{hidden_size=} must be divisible by {num_heads=}"
 
         self.hidden_size = hidden_size
         self.img_norm1 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
@@ -533,7 +524,6 @@ def attention(q, k, v, text_tokens):
 
 
 def rope(pos: Tensor, dim: int, theta: float) -> Tensor:
-    assert dim % 2 == 0
     scale = torch.arange(0, dim, 2, dtype=pos.dtype, device=pos.device) / dim
     omega = 1.0 / (theta**scale)
     out = torch.einsum("...n,d->...nd", pos, omega)

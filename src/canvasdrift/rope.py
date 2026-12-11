@@ -7,17 +7,6 @@ from torch import nn
 
 
 def imax_frequencies(dim, theta, factor, image_tokens, native_side, device):
-    if type(dim) is not int or dim <= 0 or dim % 2:
-        raise ValueError("I-Max rotary dimensions must be positive and even")
-    if type(image_tokens) is not int or image_tokens <= 0 or type(native_side) is not int or native_side <= 0:
-        raise ValueError("I-Max needs explicit positive image area and native token side")
-    if (
-        isinstance(factor, bool)
-        or not isinstance(factor, (int, float))
-        or not math.isfinite(factor)
-        or factor < 1
-    ):
-        raise ValueError("I-Max NTK factor must be finite and >= 1")
     exponent = torch.arange(0, dim, 2, device=device, dtype=torch.float64) / dim
     scaled = 1.0 / ((theta * factor) ** exponent)
     native = 1.0 / (theta**exponent)

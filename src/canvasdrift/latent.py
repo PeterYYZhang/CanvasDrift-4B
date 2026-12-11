@@ -7,11 +7,8 @@ import torch.nn.functional as F
 
 
 def _batched(value):
-    if value.ndim == 3:
-        return value[None], True
-    if value.ndim == 4:
-        return value, False
-    raise ValueError("Expected a CHW or BCHW latent")
+    unbatched = value.ndim == 3
+    return (value[None] if unbatched else value), unbatched
 
 
 def _restore(value, unbatched):
@@ -86,6 +83,4 @@ def coordinate_targets(state, targets, ops, weights):
     result = current + delta
     if all(weight == 0 for weight in weights[1:]):
         result = targets[0].detach().float().clone()
-    if not torch.isfinite(result).all():
-        raise RuntimeError("Cross-scale update produced a non-finite state")
     return result

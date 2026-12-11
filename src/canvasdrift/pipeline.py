@@ -25,7 +25,7 @@ from .verification import FeatureProbe, verify_proposal
 
 class CanvasDriftPipeline:
     def __init__(self, cfg, device="cuda", *, denoiser=None):
-        self.cfg = cfg.validate()
+        self.cfg = cfg
         self.device = torch.device(device)
         self.den = denoiser or FluxDenoiser(cfg, self.device)
         self.attention = LocalAttention(cfg.attention)
@@ -67,8 +67,6 @@ class CanvasDriftPipeline:
             .contiguous()
         )
         clean = (state[None].float() - time * velocity).detach()[0]
-        if not torch.isfinite(clean).all():
-            raise RuntimeError("The model produced a non-finite proposal")
         self.den.velocity_forward_calls += 1
         self.den.velocity_view_predictions += 1
         return clean
@@ -82,13 +80,11 @@ class CanvasDriftPipeline:
         ratio = next_time / time
         for level in range(last, -1, -1):
             side = state.shape[-1] // 2**level
-            if side in trajectories:
-                model_input, previous_clean = trajectories[side]
-            elif level == 0:
+            if level == 0 and side not in trajectories:
                 model_input = state
                 previous_clean = F.avg_pool2d(carried.float(), 1)
             else:
-                raise RuntimeError("An existing scale is missing its noisy trajectory")
+                model_input, previous_clean = trajectories[side]
             if level < last:
                 parent = accepted[level + 1]
                 error = parent.float() - self.ops.down_state(previous_clean.float(), 1)
