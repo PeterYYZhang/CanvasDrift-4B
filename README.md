@@ -13,8 +13,10 @@ This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B 
 | Component | Implementation |
 | --- | --- |
 | Native-time sampling and progressive resolution | [4B pipeline](src/canvasdrift/pipeline.py) |
-| Coarse-to-fine proposals and feature-based repair | [Proposal and verification loop](src/canvasdriftv4_clear_notweedie/bottom_up.py) |
-| Residual corrections across scales | [Canvas coordination](src/canvasdrift_common/coordination.py) |
+| Local-attention proposals | [Attention](src/canvasdrift/attention.py) |
+| Feature verification and coarse-guided repair | [Verification](src/canvasdrift/verification.py) |
+| Latent lifting and cross-scale corrections | [Latent operations](src/canvasdrift/latent.py) |
+| Complete final VAE decode | [Decoder memory policy](src/canvasdrift/decode.py) |
 
 [View the paper's method figure](docs/assets/method.webp).
 
@@ -70,7 +72,27 @@ pipe = make_pipeline(load_config(), device="cuda")
 rgb = pipe.run("A sunlit courtyard flower market", seed=42)  # [3, 4096, 4096], [-1, 1]
 ```
 
-The [release recipe](src/canvasdrift/configs/flux2_4b_4k.yaml) uses the native shared time knots, a 48-token local-attention radius, and the per-interval raw/centered thresholds `0.97/0.40`, `0.95/0.25`, and `0.90/0.20`. It runs one native prediction and eight scale proposals across four denoising intervals. Local latent drift and global feature drift are disabled. The pipeline decodes once at the end.
+The [release recipe](src/canvasdrift/configs/flux2_4b_4k.yaml) uses the native shared time knots, a 48-token local-attention radius, and the per-interval raw/centered thresholds `0.97/0.40`, `0.95/0.25`, and `0.90/0.20`. It runs one native prediction and eight scale proposals across four denoising intervals. Each interval updates the noisy canvas through one cross-scale recurrence. The pipeline decodes once at the end.
+
+All inference settings are in this single YAML. The main options are `attention.radius`, `verification.raw_thresholds`, `verification.centered_thresholds`, and `coordination.coarse_weight`. Use `--config path/to/config.yaml` to load your own settings.
+
+```text
+src/
+  canvasdrift/
+    config.py          # Final 4B inference settings
+    pipeline.py        # 1K → 2K → 4K → 4K sampling
+    attention.py       # Local attention and token ordering
+    verification.py    # Model features, acceptance, and repair
+    latent.py          # Noise completion and canvas updates
+    scale_ops.py       # Smooth physical-grid scale operators
+    rope.py            # Spatial position encoding
+    denoiser.py        # Frozen backbone and prompt embeddings
+    decode.py          # Complete final decode with bounded memory
+    cli.py             # Command-line entry point
+    configs/
+      flux2_4b_4k.yaml
+  flux2/               # FLUX.2 backbone, VAE, schedule, and Qwen encoder
+```
 
 ## License
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "canvasdrift"
-version = "1.0.0"
+version = "1.1.0"
 description = "Self-verified ultra-high-resolution generation with FLUX.2-klein-4B"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"

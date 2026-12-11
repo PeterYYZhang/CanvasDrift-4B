@@ -8,8 +8,6 @@ from time import perf_counter
 import torch
 from PIL import Image
 
-from canvasdrift_common.io import json_safe
-
 from . import load_config, make_pipeline
 
 
@@ -20,18 +18,20 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, help="Full-size PNG destination.")
     parser.add_argument("--device", default="cuda", help="CUDA device, such as cuda:0.")
     parser.add_argument("--config", type=Path, help="Override the packaged recipe with a YAML file.")
-    parser.add_argument("--print-config", action="store_true", help="Print the resolved recipe without loading weights.")
+    parser.add_argument(
+        "--print-config", action="store_true", help="Print the resolved recipe without loading weights."
+    )
     args = parser.parse_args(argv)
 
     cfg = load_config(args.config)
     if args.print_config:
-        print(json.dumps(json_safe(cfg.to_dict()), indent=2, allow_nan=False))
+        print(json.dumps(cfg.to_dict(), indent=2, allow_nan=False))
         return
     if not args.prompt or not args.prompt.strip():
         parser.error("--prompt is required for generation")
     if args.seed < 0:
         parser.error("--seed must be nonnegative")
-    dest = args.out or Path(cfg.logging.out_dir) / f"seed{args.seed}.png"
+    dest = args.out or Path(cfg.out_dir) / f"seed{args.seed}.png"
     if dest.suffix.lower() != ".png":
         parser.error("--out must end in .png")
     device = torch.device(args.device)
@@ -43,7 +43,7 @@ def main(argv=None):
         total = torch.cuda.get_device_properties(device).total_memory
         if limit * 2**30 < total:
             torch.cuda.set_per_process_memory_fraction(limit * 2**30 / total, device)
-    cfg.logging.out_dir = str(dest.parent)
+    cfg.out_dir = str(dest.parent)
     pipe = make_pipeline(cfg, device=device)
     pipe.progress = lambda message: print(message, flush=True)
     start = perf_counter()
@@ -63,7 +63,7 @@ def main(argv=None):
         "log": pipe.log,
     }
     dest.with_suffix(".json").write_text(
-        json.dumps(json_safe(metadata), indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        json.dumps(metadata, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
     )
     print(dest)
