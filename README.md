@@ -6,6 +6,18 @@
 
 This release generates 4096 × 4096 images with the distilled FLUX.2 [klein] 4B backbone. It starts at 1K, grows to 2K, then runs two intervals at 4K. Local attention proposes detail at each resolution. The model's own features check fine proposals against coarser proposals using raw and centered similarity. Accepted proposals supply cross-scale corrections to the shared latent canvas.
 
+## Architecture
+
+![CanvasDrift starts at 1K, advances through 2K and two 4K intervals, and decodes once. Each multiscale interval proposes coarse-to-fine detail, verifies and repairs inconsistent regions, and coordinates the shared canvas update.](docs/assets/architecture.png)
+
+| Component | Implementation |
+| --- | --- |
+| Native-time sampling and progressive resolution | [4B pipeline](src/canvasdrift/pipeline.py) |
+| Coarse-to-fine proposals and feature-based repair | [Proposal and verification loop](src/canvasdriftv4_clear_notweedie/bottom_up.py) |
+| Residual corrections across scales | [Canvas coordination](src/canvasdrift_common/coordination.py) |
+
+[View the paper's method figure](docs/assets/method.webp).
+
 ## Install
 
 Use Python 3.10–3.12 and a CUDA device compatible with PyTorch FlexAttention and the upstream FP8 Qwen text encoder. The reference 4K experiments used NVIDIA RTX PRO 6000 GPUs. Choose the CUDA wheel appropriate for your driver.
@@ -42,15 +54,6 @@ rgb = pipe.run("A sunlit courtyard flower market", seed=42)  # [3, 4096, 4096], 
 ```
 
 The [release recipe](src/canvasdrift/configs/flux2_4b_4k.yaml) uses the native shared time knots, a 48-token local-attention radius, and the per-interval raw/centered thresholds `0.97/0.40`, `0.95/0.25`, and `0.90/0.20`. It runs one native prediction and eight scale proposals across four denoising intervals. Local latent drift and global feature drift are disabled. The pipeline decodes once at the end.
-
-## Validation
-
-```bash
-python -m pip install '.[test]'
-python -m pytest -q
-```
-
-The smoke tests exercise the installed configuration and the native-clock pipeline with a small CPU test model.
 
 ## License
 

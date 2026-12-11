@@ -22,9 +22,6 @@ dependencies = [
   "Pillow>=10,<13",
 ]
 
-[project.optional-dependencies]
-test = ["pytest>=8,<10"]
-
 [project.scripts]
 canvasdrift = "canvasdrift.cli:main"
 

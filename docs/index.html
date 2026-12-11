@@ -58,10 +58,10 @@
           <p>Few-step models have little time to repair structural conflicts. CanvasDrift checks proposals across scales inside each denoising interval, while both the layout and the detail can still change.</p>
         </div>
         <figure class="diagram">
-          <a href="assets/method.webp" aria-label="Open the full-size method illustration">
-            <img src="assets/method.webp" loading="lazy" alt="Paper diagram showing multiscale proposals, cross-scale verification and repair, and the shared canvas update.">
+          <a href="assets/architecture.png" aria-label="Open the full-size CanvasDrift architecture diagram">
+            <img src="assets/architecture.png" width="2160" height="1168" loading="lazy" alt="CanvasDrift advances through 1K, 2K, and two 4K intervals before one VAE decode. Each multiscale interval proposes detail, verifies and repairs conflicts, and coordinates the canvas update.">
           </a>
-          <figcaption>Method illustration from the paper. The dog images illustrate the mechanism.</figcaption>
+          <figcaption><strong>FLUX.2-klein-4B inference</strong><a href="assets/method.webp">View the paper’s method figure</a></figcaption>
         </figure>
         <div class="method-steps">
           <article><h3>Propose</h3><p>Coarse predictions see a larger part of the scene. Fine predictions use local attention to preserve texture as the canvas grows.</p></article>
@@ -110,7 +110,7 @@
         <div>
           <p class="eyebrow">Open implementation</p>
           <h2 id="code-title">Run CanvasDrift</h2>
-          <p>The release includes the final progressive 4K recipe, a Python API and command-line entry point, and offline smoke tests.</p>
+          <p>The release includes the final progressive 4K recipe, a Python API, and a command-line entry point.</p>
           <a class="button primary" href="https://github.com/PeterYYZhang/CanvasDrift-4B">Open the GitHub repository</a>
         </div>
         <div class="code-panel">
