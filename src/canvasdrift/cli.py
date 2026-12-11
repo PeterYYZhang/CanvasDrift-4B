@@ -37,6 +37,8 @@ def main(argv=None):
     device = torch.device(args.device)
     if device.type != "cuda" or not torch.cuda.is_available():
         parser.error("4K generation requires a CUDA GPU")
+    if device.index is None:
+        device = torch.device("cuda", torch.cuda.current_device())
 
     limit = cfg.runtime.memory_limit_gib
     if limit is not None:
